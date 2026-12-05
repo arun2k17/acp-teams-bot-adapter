@@ -36,8 +36,8 @@ app.on('message', async (ctx) => {
     return;
   }
   const command = ctx.activity.text?.trim().toLowerCase();
-  if (command !== 'a' && command !== 'b' && command !== 'c') {
-    await ctx.send('M0 commands: a = plan updates during a stream; b = close stream, card, continue plan; c = close stream, later stream completes the same plan. All tool activity is simulated.');
+  if (command !== 'a' && command !== 'b' && command !== 'c' && command !== 'd') {
+    await ctx.send('M0 commands: a = plan updates during a stream; b = close stream, card, continue plan; c = close stream, later stream completes the same plan; d = alternate text, completed tool plan, text, completed tool plan, final answer (never overlap). All tool activity is simulated.');
     return;
   }
   const conversation = ctx.activity.conversation.id;

@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-04T05:19:49.727Z",
+  "capturedAt": "2026-12-05T00:46:02.249Z",
   "sdk": "2.2.1",
   "playground": "0.2.30",
   "scope": "Playground only, unverified in Teams",
@@ -12,7 +12,7 @@
         {
           "elapsedMs": 0,
           "type": "typing",
-          "replyToId": "2f2e5761-5b8b-4465-b797-b0e9e491d439",
+          "replyToId": "b8428110-32cb-4435-b256-5c279573ea99",
           "status": 202,
           "plan": {
             "type": "planInfo",
@@ -28,9 +28,9 @@
           }
         },
         {
-          "elapsedMs": 3,
+          "elapsedMs": 1,
           "type": "typing",
-          "replyToId": "2f2e5761-5b8b-4465-b797-b0e9e491d439",
+          "replyToId": "b8428110-32cb-4435-b256-5c279573ea99",
           "status": 201,
           "stream": {
             "type": "streaminfo",
@@ -41,9 +41,9 @@
           "textFormat": "markdown"
         },
         {
-          "elapsedMs": 1806,
+          "elapsedMs": 1804,
           "type": "typing",
-          "replyToId": "2f2e5761-5b8b-4465-b797-b0e9e491d439",
+          "replyToId": "b8428110-32cb-4435-b256-5c279573ea99",
           "status": 202,
           "plan": {
             "type": "planInfo",
@@ -59,14 +59,14 @@
           }
         },
         {
-          "elapsedMs": 1810,
+          "elapsedMs": 1809,
           "type": "typing",
-          "id": "1796361561466",
-          "replyToId": "2f2e5761-5b8b-4465-b797-b0e9e491d439",
+          "id": "1796431519884",
+          "replyToId": "b8428110-32cb-4435-b256-5c279573ea99",
           "status": 202,
           "stream": {
             "type": "streaminfo",
-            "streamId": "1796361561466",
+            "streamId": "1796431519884",
             "streamType": "streaming",
             "streamSequence": 2
           },
@@ -74,9 +74,9 @@
           "textFormat": "markdown"
         },
         {
-          "elapsedMs": 3612,
+          "elapsedMs": 3608,
           "type": "typing",
-          "replyToId": "2f2e5761-5b8b-4465-b797-b0e9e491d439",
+          "replyToId": "b8428110-32cb-4435-b256-5c279573ea99",
           "status": 202,
           "plan": {
             "type": "planInfo",
@@ -92,14 +92,14 @@
           }
         },
         {
-          "elapsedMs": 3615,
+          "elapsedMs": 3611,
           "type": "typing",
-          "id": "1796361561466",
-          "replyToId": "2f2e5761-5b8b-4465-b797-b0e9e491d439",
+          "id": "1796431519884",
+          "replyToId": "b8428110-32cb-4435-b256-5c279573ea99",
           "status": 202,
           "stream": {
             "type": "streaminfo",
-            "streamId": "1796361561466",
+            "streamId": "1796431519884",
             "streamType": "streaming",
             "streamSequence": 3
           },
@@ -107,9 +107,9 @@
           "textFormat": "markdown"
         },
         {
-          "elapsedMs": 5418,
+          "elapsedMs": 5411,
           "type": "typing",
-          "replyToId": "2f2e5761-5b8b-4465-b797-b0e9e491d439",
+          "replyToId": "b8428110-32cb-4435-b256-5c279573ea99",
           "status": 202,
           "plan": {
             "type": "planInfo",
@@ -125,14 +125,14 @@
           }
         },
         {
-          "elapsedMs": 5422,
+          "elapsedMs": 5414,
           "type": "typing",
-          "id": "1796361561466",
-          "replyToId": "2f2e5761-5b8b-4465-b797-b0e9e491d439",
+          "id": "1796431519884",
+          "replyToId": "b8428110-32cb-4435-b256-5c279573ea99",
           "status": 202,
           "stream": {
             "type": "streaminfo",
-            "streamId": "1796361561466",
+            "streamId": "1796431519884",
             "streamType": "streaming",
             "streamSequence": 4
           },
@@ -140,10 +140,10 @@
           "textFormat": "markdown"
         },
         {
-          "elapsedMs": 5524,
+          "elapsedMs": 5516,
           "type": "message",
-          "id": "1796361561466",
-          "replyToId": "2f2e5761-5b8b-4465-b797-b0e9e491d439",
+          "id": "1796431519884",
+          "replyToId": "b8428110-32cb-4435-b256-5c279573ea99",
           "status": 202,
           "plan": {
             "type": "planInfo",
@@ -151,7 +151,7 @@
           },
           "stream": {
             "type": "streaminfo",
-            "streamId": "1796361561466",
+            "streamId": "1796431519884",
             "streamType": "final"
           },
           "text": "**Scenario A / first stream**\n\nFirst text chunk. Text after the first live plan update. Text after the second live plan update. ",
@@ -168,7 +168,7 @@
         {
           "elapsedMs": 0,
           "type": "typing",
-          "replyToId": "f09ac841-6c05-42a9-9b38-d85f03b7858d",
+          "replyToId": "b4c1fc52-f1ee-4acc-babd-abc4db54aca6",
           "status": 202,
           "plan": {
             "type": "planInfo",
@@ -184,9 +184,9 @@
           }
         },
         {
-          "elapsedMs": 3,
+          "elapsedMs": 1,
           "type": "typing",
-          "replyToId": "f09ac841-6c05-42a9-9b38-d85f03b7858d",
+          "replyToId": "b4c1fc52-f1ee-4acc-babd-abc4db54aca6",
           "status": 201,
           "stream": {
             "type": "streaminfo",
@@ -199,12 +199,12 @@
         {
           "elapsedMs": 1806,
           "type": "message",
-          "id": "1796361567912",
-          "replyToId": "f09ac841-6c05-42a9-9b38-d85f03b7858d",
+          "id": "1796431526334",
+          "replyToId": "b4c1fc52-f1ee-4acc-babd-abc4db54aca6",
           "status": 202,
           "stream": {
             "type": "streaminfo",
-            "streamId": "1796361567912",
+            "streamId": "1796431526334",
             "streamType": "final"
           },
           "text": "**Scenario B / first stream**\n\nFirst text chunk. ",
@@ -214,7 +214,7 @@
         {
           "elapsedMs": 3609,
           "type": "typing",
-          "replyToId": "f09ac841-6c05-42a9-9b38-d85f03b7858d",
+          "replyToId": "b4c1fc52-f1ee-4acc-babd-abc4db54aca6",
           "status": 202,
           "plan": {
             "type": "planInfo",
@@ -230,7 +230,7 @@
           }
         },
         {
-          "elapsedMs": 3615,
+          "elapsedMs": 3612,
           "type": "message",
           "status": 201,
           "text": "",
@@ -239,9 +239,9 @@
           ]
         },
         {
-          "elapsedMs": 7620,
+          "elapsedMs": 7617,
           "type": "typing",
-          "replyToId": "f09ac841-6c05-42a9-9b38-d85f03b7858d",
+          "replyToId": "b4c1fc52-f1ee-4acc-babd-abc4db54aca6",
           "status": 202,
           "plan": {
             "type": "planInfo",
@@ -257,9 +257,9 @@
           }
         },
         {
-          "elapsedMs": 7623,
+          "elapsedMs": 7619,
           "type": "typing",
-          "replyToId": "f09ac841-6c05-42a9-9b38-d85f03b7858d",
+          "replyToId": "b4c1fc52-f1ee-4acc-babd-abc4db54aca6",
           "status": 201,
           "stream": {
             "type": "streaminfo",
@@ -270,14 +270,14 @@
           "textFormat": "markdown"
         },
         {
-          "elapsedMs": 9425,
+          "elapsedMs": 9421,
           "type": "typing",
-          "id": "1796361575531",
-          "replyToId": "f09ac841-6c05-42a9-9b38-d85f03b7858d",
+          "id": "1796431533952",
+          "replyToId": "b4c1fc52-f1ee-4acc-babd-abc4db54aca6",
           "status": 202,
           "stream": {
             "type": "streaminfo",
-            "streamId": "1796361575531",
+            "streamId": "1796431533952",
             "streamType": "streaming",
             "streamSequence": 2
           },
@@ -285,9 +285,9 @@
           "textFormat": "markdown"
         },
         {
-          "elapsedMs": 11225,
+          "elapsedMs": 11221,
           "type": "typing",
-          "replyToId": "f09ac841-6c05-42a9-9b38-d85f03b7858d",
+          "replyToId": "b4c1fc52-f1ee-4acc-babd-abc4db54aca6",
           "status": 202,
           "plan": {
             "type": "planInfo",
@@ -303,14 +303,14 @@
           }
         },
         {
-          "elapsedMs": 11228,
+          "elapsedMs": 11224,
           "type": "typing",
-          "id": "1796361575531",
-          "replyToId": "f09ac841-6c05-42a9-9b38-d85f03b7858d",
+          "id": "1796431533952",
+          "replyToId": "b4c1fc52-f1ee-4acc-babd-abc4db54aca6",
           "status": 202,
           "stream": {
             "type": "streaminfo",
-            "streamId": "1796361575531",
+            "streamId": "1796431533952",
             "streamType": "streaming",
             "streamSequence": 3
           },
@@ -318,10 +318,10 @@
           "textFormat": "markdown"
         },
         {
-          "elapsedMs": 11329,
+          "elapsedMs": 11326,
           "type": "message",
-          "id": "1796361575531",
-          "replyToId": "f09ac841-6c05-42a9-9b38-d85f03b7858d",
+          "id": "1796431533952",
+          "replyToId": "b4c1fc52-f1ee-4acc-babd-abc4db54aca6",
           "status": 202,
           "plan": {
             "type": "planInfo",
@@ -329,7 +329,7 @@
           },
           "stream": {
             "type": "streaminfo",
-            "streamId": "1796361575531",
+            "streamId": "1796431533952",
             "streamType": "final"
           },
           "text": "**Scenario B / second stream**\n\nResumed text on the original plan. The final activity carries plan.completion(). ",
@@ -346,7 +346,7 @@
         {
           "elapsedMs": 0,
           "type": "typing",
-          "replyToId": "95b5557d-c494-489f-b37e-00f8617a528b",
+          "replyToId": "cf368d5c-e295-471f-ac65-20fddfdd8a04",
           "status": 202,
           "plan": {
             "type": "planInfo",
@@ -364,7 +364,7 @@
         {
           "elapsedMs": 1,
           "type": "typing",
-          "replyToId": "95b5557d-c494-489f-b37e-00f8617a528b",
+          "replyToId": "cf368d5c-e295-471f-ac65-20fddfdd8a04",
           "status": 201,
           "stream": {
             "type": "streaminfo",
@@ -375,14 +375,14 @@
           "textFormat": "markdown"
         },
         {
-          "elapsedMs": 1804,
+          "elapsedMs": 1805,
           "type": "message",
-          "id": "1796361580179",
-          "replyToId": "95b5557d-c494-489f-b37e-00f8617a528b",
+          "id": "1796431538579",
+          "replyToId": "cf368d5c-e295-471f-ac65-20fddfdd8a04",
           "status": 202,
           "stream": {
             "type": "streaminfo",
-            "streamId": "1796361580179",
+            "streamId": "1796431538579",
             "streamType": "final"
           },
           "text": "**Scenario C / first stream**\n\nFirst text chunk. ",
@@ -390,9 +390,9 @@
           "attachmentTypes": []
         },
         {
-          "elapsedMs": 3608,
+          "elapsedMs": 3607,
           "type": "typing",
-          "replyToId": "95b5557d-c494-489f-b37e-00f8617a528b",
+          "replyToId": "cf368d5c-e295-471f-ac65-20fddfdd8a04",
           "status": 202,
           "plan": {
             "type": "planInfo",
@@ -408,9 +408,9 @@
           }
         },
         {
-          "elapsedMs": 5412,
+          "elapsedMs": 5409,
           "type": "typing",
-          "replyToId": "95b5557d-c494-489f-b37e-00f8617a528b",
+          "replyToId": "cf368d5c-e295-471f-ac65-20fddfdd8a04",
           "status": 201,
           "stream": {
             "type": "streaminfo",
@@ -421,14 +421,14 @@
           "textFormat": "markdown"
         },
         {
-          "elapsedMs": 7213,
+          "elapsedMs": 7212,
           "type": "typing",
-          "id": "1796361585589",
-          "replyToId": "95b5557d-c494-489f-b37e-00f8617a528b",
+          "id": "1796431543987",
+          "replyToId": "cf368d5c-e295-471f-ac65-20fddfdd8a04",
           "status": 202,
           "stream": {
             "type": "streaminfo",
-            "streamId": "1796361585589",
+            "streamId": "1796431543987",
             "streamType": "streaming",
             "streamSequence": 2
           },
@@ -436,9 +436,9 @@
           "textFormat": "markdown"
         },
         {
-          "elapsedMs": 9014,
+          "elapsedMs": 9012,
           "type": "typing",
-          "replyToId": "95b5557d-c494-489f-b37e-00f8617a528b",
+          "replyToId": "cf368d5c-e295-471f-ac65-20fddfdd8a04",
           "status": 202,
           "plan": {
             "type": "planInfo",
@@ -454,14 +454,14 @@
           }
         },
         {
-          "elapsedMs": 9021,
+          "elapsedMs": 9016,
           "type": "typing",
-          "id": "1796361585589",
-          "replyToId": "95b5557d-c494-489f-b37e-00f8617a528b",
+          "id": "1796431543987",
+          "replyToId": "cf368d5c-e295-471f-ac65-20fddfdd8a04",
           "status": 202,
           "stream": {
             "type": "streaminfo",
-            "streamId": "1796361585589",
+            "streamId": "1796431543987",
             "streamType": "streaming",
             "streamSequence": 3
           },
@@ -469,10 +469,10 @@
           "textFormat": "markdown"
         },
         {
-          "elapsedMs": 9118,
+          "elapsedMs": 9116,
           "type": "message",
-          "id": "1796361585589",
-          "replyToId": "95b5557d-c494-489f-b37e-00f8617a528b",
+          "id": "1796431543987",
+          "replyToId": "cf368d5c-e295-471f-ac65-20fddfdd8a04",
           "status": 202,
           "plan": {
             "type": "planInfo",
@@ -480,10 +480,332 @@
           },
           "stream": {
             "type": "streaminfo",
-            "streamId": "1796361585589",
+            "streamId": "1796431543987",
             "streamType": "final"
           },
           "text": "**Scenario C / second stream**\n\nResumed text on the original plan. The final activity carries plan.completion(). ",
+          "textFormat": "markdown",
+          "attachmentTypes": []
+        }
+      ]
+    },
+    {
+      "command": "d",
+      "transportAssertions": "passed",
+      "visiblePlanStep": false,
+      "activities": [
+        {
+          "elapsedMs": 0,
+          "type": "typing",
+          "replyToId": "00a970a8-59b5-4c90-a4f8-59e6d0eba09b",
+          "status": 201,
+          "stream": {
+            "type": "streaminfo",
+            "streamType": "streaming",
+            "streamSequence": 1
+          },
+          "text": "**Scenario D / first stream**\n\nI will inspect the simulated project. ",
+          "textFormat": "markdown"
+        },
+        {
+          "elapsedMs": 1202,
+          "type": "typing",
+          "id": "1796431548564",
+          "replyToId": "00a970a8-59b5-4c90-a4f8-59e6d0eba09b",
+          "status": 202,
+          "stream": {
+            "type": "streaminfo",
+            "streamId": "1796431548564",
+            "streamType": "streaming",
+            "streamSequence": 2
+          },
+          "text": "**Scenario D / first stream**\n\nI will inspect the simulated project. This text segment finishes before the next segment begins. ",
+          "textFormat": "markdown"
+        },
+        {
+          "elapsedMs": 2403,
+          "type": "message",
+          "id": "1796431548564",
+          "replyToId": "00a970a8-59b5-4c90-a4f8-59e6d0eba09b",
+          "status": 202,
+          "stream": {
+            "type": "streaminfo",
+            "streamId": "1796431548564",
+            "streamType": "final"
+          },
+          "text": "**Scenario D / first stream**\n\nI will inspect the simulated project. This text segment finishes before the next segment begins. ",
+          "textFormat": "markdown",
+          "attachmentTypes": []
+        },
+        {
+          "elapsedMs": 2406,
+          "type": "typing",
+          "replyToId": "00a970a8-59b5-4c90-a4f8-59e6d0eba09b",
+          "status": 202,
+          "plan": {
+            "type": "planInfo",
+            "planType": "start",
+            "steps": [
+              {
+                "id": "run-1-tool-1",
+                "version": 1,
+                "title": "D1: Read project files",
+                "status": "active"
+              },
+              {
+                "id": "run-1-tool-2",
+                "version": 1,
+                "title": "D1: Search for the implementation",
+                "status": "proposed"
+              }
+            ]
+          }
+        },
+        {
+          "elapsedMs": 3609,
+          "type": "typing",
+          "replyToId": "00a970a8-59b5-4c90-a4f8-59e6d0eba09b",
+          "status": 202,
+          "plan": {
+            "type": "planInfo",
+            "planType": "continue",
+            "steps": [
+              {
+                "id": "run-1-tool-1",
+                "version": 2,
+                "title": "D1: Read project files",
+                "status": "completed"
+              },
+              {
+                "id": "run-1-tool-2",
+                "version": 2,
+                "title": "D1: Search for the implementation",
+                "status": "active"
+              }
+            ]
+          }
+        },
+        {
+          "elapsedMs": 4813,
+          "type": "typing",
+          "replyToId": "00a970a8-59b5-4c90-a4f8-59e6d0eba09b",
+          "status": 202,
+          "plan": {
+            "type": "planInfo",
+            "planType": "continue",
+            "steps": [
+              {
+                "id": "run-1-tool-2",
+                "version": 3,
+                "title": "D1: Search for the implementation",
+                "status": "completed"
+              }
+            ]
+          }
+        },
+        {
+          "elapsedMs": 4817,
+          "type": "message",
+          "replyToId": "00a970a8-59b5-4c90-a4f8-59e6d0eba09b",
+          "status": 201,
+          "plan": {
+            "type": "planInfo",
+            "planType": "complete"
+          },
+          "text": "D: tool run 1 completed",
+          "textFormat": "markdown"
+        },
+        {
+          "elapsedMs": 4822,
+          "type": "typing",
+          "replyToId": "00a970a8-59b5-4c90-a4f8-59e6d0eba09b",
+          "status": 201,
+          "stream": {
+            "type": "streaminfo",
+            "streamType": "streaming",
+            "streamSequence": 1
+          },
+          "text": "**Scenario D / second stream**\n\nThe simulated inspection suggests a small change. ",
+          "textFormat": "markdown"
+        },
+        {
+          "elapsedMs": 6021,
+          "type": "typing",
+          "id": "1796431553385",
+          "replyToId": "00a970a8-59b5-4c90-a4f8-59e6d0eba09b",
+          "status": 202,
+          "stream": {
+            "type": "streaminfo",
+            "streamId": "1796431553385",
+            "streamType": "streaming",
+            "streamSequence": 2
+          },
+          "text": "**Scenario D / second stream**\n\nThe simulated inspection suggests a small change. This text segment finishes before the next segment begins. ",
+          "textFormat": "markdown"
+        },
+        {
+          "elapsedMs": 7223,
+          "type": "message",
+          "id": "1796431553385",
+          "replyToId": "00a970a8-59b5-4c90-a4f8-59e6d0eba09b",
+          "status": 202,
+          "stream": {
+            "type": "streaminfo",
+            "streamId": "1796431553385",
+            "streamType": "final"
+          },
+          "text": "**Scenario D / second stream**\n\nThe simulated inspection suggests a small change. This text segment finishes before the next segment begins. ",
+          "textFormat": "markdown",
+          "attachmentTypes": []
+        },
+        {
+          "elapsedMs": 7227,
+          "type": "typing",
+          "replyToId": "00a970a8-59b5-4c90-a4f8-59e6d0eba09b",
+          "status": 202,
+          "plan": {
+            "type": "planInfo",
+            "planType": "start",
+            "steps": [
+              {
+                "id": "run-2-tool-1",
+                "version": 1,
+                "title": "D2: Edit the implementation",
+                "status": "active"
+              },
+              {
+                "id": "run-2-tool-2",
+                "version": 1,
+                "title": "D2: Run focused tests",
+                "status": "proposed"
+              },
+              {
+                "id": "run-2-tool-3",
+                "version": 1,
+                "title": "D2: Review the result",
+                "status": "proposed"
+              }
+            ]
+          }
+        },
+        {
+          "elapsedMs": 8431,
+          "type": "typing",
+          "replyToId": "00a970a8-59b5-4c90-a4f8-59e6d0eba09b",
+          "status": 202,
+          "plan": {
+            "type": "planInfo",
+            "planType": "continue",
+            "steps": [
+              {
+                "id": "run-2-tool-1",
+                "version": 2,
+                "title": "D2: Edit the implementation",
+                "status": "completed"
+              },
+              {
+                "id": "run-2-tool-2",
+                "version": 2,
+                "title": "D2: Run focused tests",
+                "status": "active"
+              }
+            ]
+          }
+        },
+        {
+          "elapsedMs": 9634,
+          "type": "typing",
+          "replyToId": "00a970a8-59b5-4c90-a4f8-59e6d0eba09b",
+          "status": 202,
+          "plan": {
+            "type": "planInfo",
+            "planType": "continue",
+            "steps": [
+              {
+                "id": "run-2-tool-2",
+                "version": 3,
+                "title": "D2: Run focused tests",
+                "status": "completed"
+              },
+              {
+                "id": "run-2-tool-3",
+                "version": 2,
+                "title": "D2: Review the result",
+                "status": "active"
+              }
+            ]
+          }
+        },
+        {
+          "elapsedMs": 10837,
+          "type": "typing",
+          "replyToId": "00a970a8-59b5-4c90-a4f8-59e6d0eba09b",
+          "status": 202,
+          "plan": {
+            "type": "planInfo",
+            "planType": "continue",
+            "steps": [
+              {
+                "id": "run-2-tool-3",
+                "version": 3,
+                "title": "D2: Review the result",
+                "status": "completed"
+              }
+            ]
+          }
+        },
+        {
+          "elapsedMs": 10839,
+          "type": "message",
+          "replyToId": "00a970a8-59b5-4c90-a4f8-59e6d0eba09b",
+          "status": 201,
+          "plan": {
+            "type": "planInfo",
+            "planType": "complete"
+          },
+          "text": "D: tool run 2 completed",
+          "textFormat": "markdown"
+        },
+        {
+          "elapsedMs": 10840,
+          "type": "typing",
+          "replyToId": "00a970a8-59b5-4c90-a4f8-59e6d0eba09b",
+          "status": 201,
+          "stream": {
+            "type": "streaminfo",
+            "streamType": "streaming",
+            "streamSequence": 1
+          },
+          "text": "**Scenario D / final answer**\n\nThe simulated change is ready; both tool runs are complete. ",
+          "textFormat": "markdown"
+        },
+        {
+          "elapsedMs": 12041,
+          "type": "typing",
+          "id": "1796431559404",
+          "replyToId": "00a970a8-59b5-4c90-a4f8-59e6d0eba09b",
+          "status": 202,
+          "stream": {
+            "type": "streaminfo",
+            "streamId": "1796431559404",
+            "streamType": "streaming",
+            "streamSequence": 2
+          },
+          "text": "**Scenario D / final answer**\n\nThe simulated change is ready; both tool runs are complete. This text segment finishes before the next segment begins. ",
+          "textFormat": "markdown"
+        },
+        {
+          "elapsedMs": 13243,
+          "type": "message",
+          "id": "1796431559404",
+          "replyToId": "00a970a8-59b5-4c90-a4f8-59e6d0eba09b",
+          "status": 202,
+          "stream": {
+            "type": "streaminfo",
+            "streamId": "1796431559404",
+            "streamType": "final"
+          },
+          "text": "**Scenario D / final answer**\n\nThe simulated change is ready; both tool runs are complete. This text segment finishes before the next segment begins. ",
           "textFormat": "markdown",
           "attachmentTypes": []
         }

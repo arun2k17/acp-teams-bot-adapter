@@ -94,3 +94,86 @@ test('a stream that never finalizes cannot be reported as a successful scenario'
     trace() {},
   }, async () => {}), /without finalizing/);
 });
+
+test('d: alternates three finalized text streams with two completed multi-step plans without overlap', async () => {
+  const segments: string[] = [];
+  const toolIds = new Set<string>();
+  const states = new Map<string, Step>();
+  let streamClosed = true;
+  let planOpen = false;
+  let run = 0;
+  let chunks = 0;
+  await runScenario('d', {
+    plan: {
+      async start(steps) {
+        assert.ok(streamClosed, 'close text before starting a plan');
+        assert.equal(planOpen, false, 'complete the previous plan before restarting');
+        planOpen = true;
+        run++;
+        segments.push(`plan:${run}`);
+        assert.equal(steps.length, run === 1 ? 2 : 3);
+        states.clear();
+        for (const step of steps) {
+          assert.equal(step.version, 1);
+          assert.equal(toolIds.has(step.id), false, 'each tool run has distinct step IDs');
+          toolIds.add(step.id);
+          states.set(step.id, step);
+        }
+      },
+      async update(steps) {
+        assert.ok(streamClosed, 'no plan updates during text streaming');
+        assert.ok(planOpen);
+        for (const step of steps) {
+          assert.equal(step.version, states.get(step.id)!.version + 1);
+          states.set(step.id, step);
+        }
+      },
+      completion() {
+        assert.ok(planOpen);
+        assert.ok([...states.values()].every((step) => step.status === 'completed'));
+        return new MessageActivityInput('', {
+          replyToId: 'original-prompt',
+          entities: [{ type: 'planInfo', planType: 'complete' }],
+        });
+      },
+    },
+    stream: {
+      get closed() { return streamClosed; },
+      emit(activity) {
+        assert.equal(planOpen, false, 'complete the plan before any text resumes');
+        assert.ok(typeof activity !== 'string' && activity.type === 'message');
+        assert.equal(getPlanInfo(activity), undefined, 'text finals do not complete a plan');
+        if (streamClosed) segments.push('text');
+        streamClosed = false;
+        chunks++;
+      },
+      async close() {
+        assert.equal(planOpen, false);
+        await Promise.resolve();
+        streamClosed = true;
+        segments.push('text.closed');
+        return undefined;
+      },
+    },
+    async send(message) {
+      assert.ok(streamClosed);
+      assert.ok(planOpen);
+      assert.equal(getPlanInfo(message)?.planType, 'complete');
+      assert.equal(message.replyToId, 'original-prompt');
+      assert.equal(message.text, `D: tool run ${run} completed`);
+      await Promise.resolve();
+      planOpen = false;
+      segments.push(`plan:${run}.completed`);
+    },
+    trace() {},
+  }, async () => {});
+  assert.deepEqual(segments, [
+    'text', 'text.closed', 'plan:1', 'plan:1.completed',
+    'text', 'text.closed', 'plan:2', 'plan:2.completed',
+    'text', 'text.closed',
+  ]);
+  assert.equal(chunks, 6);
+  assert.equal(toolIds.size, 5);
+  assert.ok(streamClosed);
+  assert.equal(planOpen, false);
+});

@@ -27,11 +27,16 @@ Open <http://127.0.0.1:56150>, use **Personal Chat**, and send one command at a 
 | `a` | Start plan; stream text; update steps twice while stream stays open; complete on that stream. | 6 s |
 | `b` | Start plan + text; close stream without completion; send card; wait 4 s; update same plan; new stream + completion. | 12 s |
 | `c` | Start plan + text; close without completion; wait/update same plan; later stream carries completion. | 10 s |
+| `d` | Finalize text; complete a 2-step plan; finalize more text; complete a 3-step plan; finalize the answer. Never overlap text and a plan. | 14 s |
 
 Other text prints help. A second command in a running conversation is refused.
 The console prints JSON events, actual sent activities, elapsed times, stream IDs,
 and the original prompt ID. Each changed step increments its version. The same
 `ctx.stream` object is reused after closing; SDK 2.2.1 opens a fresh stream cycle.
+Scenario `d` restarts the same original-prompt plan binding for each tool run,
+with distinct tool-step IDs, and sends each completion as a plain message before
+the next stream. It intentionally tests multiple plans for one prompt; a/b/c
+retain the earlier concurrency experiments and are not the default strategy.
 
 Playground 0.2.30 rejects `extendedmarkdown`, so **Playground mode explicitly uses
 `markdown`**; Teams mode uses `extendedmarkdown`. Playground accepts the plan
@@ -47,9 +52,11 @@ npm run verify:playground
 ```
 
 The last command uses an isolated headless Chrome profile, exercises the actual
-Playground UI, asserts connector ordering, and refreshes the six screenshots and
+Playground UI, asserts connector ordering, and refreshes the eight screenshots and
 projected activity transcript in `docs/assets/m0/`. It does **not** validate the
-Teams plan UI. CI runs only the build and five focused ordering/error tests.
+Teams plan UI. Scenario `d` checks every actual connector activity for strict
+text/plan alternation, not just final message counts. CI runs only the build and
+six focused ordering/error tests.
 
 **Do not tunnel Playground mode or port 56150.** It deliberately disables inbound
 authentication, has no credentials, and accepts only loopback connections. Teams
