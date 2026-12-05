@@ -1,0 +1,28 @@
+{
+  "name": "m0-teams-plans-spike",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "engines": { "node": ">=22.12.0" },
+  "scripts": {
+    "build": "tsc",
+    "start": "node --env-file-if-exists=.env dist/index.js",
+    "dev": "tsx --env-file-if-exists=.env src/index.ts",
+    "test": "tsx --test src/*.test.ts",
+    "playground": "teamsapptester start --app-endpoint http://127.0.0.1:3978/api/messages --channel-id msteams --port 56150 --disable-telemetry",
+    "verify:playground": "node scripts/verify-playground.mjs"
+  },
+  "dependencies": {
+    "@microsoft/teams.api": "2.2.1",
+    "@microsoft/teams.apps": "2.2.1",
+    "@microsoft/teams.cards": "2.2.1"
+  },
+  "devDependencies": {
+    "@microsoft/m365agentsplayground": "0.2.30",
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.0.0",
+    "playwright-core": "1.58.2",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0"
+  }
+}

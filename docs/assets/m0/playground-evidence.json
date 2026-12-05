@@ -1,0 +1,815 @@
+{
+  "capturedAt": "2026-12-05T00:46:02.249Z",
+  "sdk": "2.2.1",
+  "playground": "0.2.30",
+  "scope": "Playground only, unverified in Teams",
+  "scenarios": [
+    {
+      "command": "a",
+      "transportAssertions": "passed",
+      "visiblePlanStep": false,
+      "activities": [
+        {
+          "elapsedMs": 0,
+          "type": "typing",
+          "replyToId": "b8428110-32cb-4435-b256-5c279573ea99",
+          "status": 202,
+          "plan": {
+            "type": "planInfo",
+            "planType": "start",
+            "steps": [
+              {
+                "id": "simulated-tool",
+                "version": 1,
+                "title": "A: simulated tool started",
+                "status": "active"
+              }
+            ]
+          }
+        },
+        {
+          "elapsedMs": 1,
+          "type": "typing",
+          "replyToId": "b8428110-32cb-4435-b256-5c279573ea99",
+          "status": 201,
+          "stream": {
+            "type": "streaminfo",
+            "streamType": "streaming",
+            "streamSequence": 1
+          },
+          "text": "**Scenario A / first stream**\n\nFirst text chunk. ",
+          "textFormat": "markdown"
+        },
+        {
+          "elapsedMs": 1804,
+          "type": "typing",
+          "replyToId": "b8428110-32cb-4435-b256-5c279573ea99",
+          "status": 202,
+          "plan": {
+            "type": "planInfo",
+            "planType": "continue",
+            "steps": [
+              {
+                "id": "simulated-tool",
+                "version": 2,
+                "title": "A: updated while the content stream is open",
+                "status": "active"
+              }
+            ]
+          }
+        },
+        {
+          "elapsedMs": 1809,
+          "type": "typing",
+          "id": "1796431519884",
+          "replyToId": "b8428110-32cb-4435-b256-5c279573ea99",
+          "status": 202,
+          "stream": {
+            "type": "streaminfo",
+            "streamId": "1796431519884",
+            "streamType": "streaming",
+            "streamSequence": 2
+          },
+          "text": "**Scenario A / first stream**\n\nFirst text chunk. Text after the first live plan update. ",
+          "textFormat": "markdown"
+        },
+        {
+          "elapsedMs": 3608,
+          "type": "typing",
+          "replyToId": "b8428110-32cb-4435-b256-5c279573ea99",
+          "status": 202,
+          "plan": {
+            "type": "planInfo",
+            "planType": "continue",
+            "steps": [
+              {
+                "id": "simulated-tool",
+                "version": 3,
+                "title": "A: second update with stream still open",
+                "status": "active"
+              }
+            ]
+          }
+        },
+        {
+          "elapsedMs": 3611,
+          "type": "typing",
+          "id": "1796431519884",
+          "replyToId": "b8428110-32cb-4435-b256-5c279573ea99",
+          "status": 202,
+          "stream": {
+            "type": "streaminfo",
+            "streamId": "1796431519884",
+            "streamType": "streaming",
+            "streamSequence": 3
+          },
+          "text": "**Scenario A / first stream**\n\nFirst text chunk. Text after the first live plan update. Text after the second live plan update. ",
+          "textFormat": "markdown"
+        },
+        {
+          "elapsedMs": 5411,
+          "type": "typing",
+          "replyToId": "b8428110-32cb-4435-b256-5c279573ea99",
+          "status": 202,
+          "plan": {
+            "type": "planInfo",
+            "planType": "continue",
+            "steps": [
+              {
+                "id": "simulated-tool",
+                "version": 4,
+                "title": "A: simulated tool completed",
+                "status": "completed"
+              }
+            ]
+          }
+        },
+        {
+          "elapsedMs": 5414,
+          "type": "typing",
+          "id": "1796431519884",
+          "replyToId": "b8428110-32cb-4435-b256-5c279573ea99",
+          "status": 202,
+          "stream": {
+            "type": "streaminfo",
+            "streamId": "1796431519884",
+            "streamType": "streaming",
+            "streamSequence": 4
+          },
+          "text": "**Scenario A / first stream**\n\nFirst text chunk. Text after the first live plan update. Text after the second live plan update. ",
+          "textFormat": "markdown"
+        },
+        {
+          "elapsedMs": 5516,
+          "type": "message",
+          "id": "1796431519884",
+          "replyToId": "b8428110-32cb-4435-b256-5c279573ea99",
+          "status": 202,
+          "plan": {
+            "type": "planInfo",
+            "planType": "complete"
+          },
+          "stream": {
+            "type": "streaminfo",
+            "streamId": "1796431519884",
+            "streamType": "final"
+          },
+          "text": "**Scenario A / first stream**\n\nFirst text chunk. Text after the first live plan update. Text after the second live plan update. ",
+          "textFormat": "markdown",
+          "attachmentTypes": []
+        }
+      ]
+    },
+    {
+      "command": "b",
+      "transportAssertions": "passed",
+      "visiblePlanStep": false,
+      "activities": [
+        {
+          "elapsedMs": 0,
+          "type": "typing",
+          "replyToId": "b4c1fc52-f1ee-4acc-babd-abc4db54aca6",
+          "status": 202,
+          "plan": {
+            "type": "planInfo",
+            "planType": "start",
+            "steps": [
+              {
+                "id": "simulated-tool",
+                "version": 1,
+                "title": "B: simulated tool started",
+                "status": "active"
+              }
+            ]
+          }
+        },
+        {
+          "elapsedMs": 1,
+          "type": "typing",
+          "replyToId": "b4c1fc52-f1ee-4acc-babd-abc4db54aca6",
+          "status": 201,
+          "stream": {
+            "type": "streaminfo",
+            "streamType": "streaming",
+            "streamSequence": 1
+          },
+          "text": "**Scenario B / first stream**\n\nFirst text chunk. ",
+          "textFormat": "markdown"
+        },
+        {
+          "elapsedMs": 1806,
+          "type": "message",
+          "id": "1796431526334",
+          "replyToId": "b4c1fc52-f1ee-4acc-babd-abc4db54aca6",
+          "status": 202,
+          "stream": {
+            "type": "streaminfo",
+            "streamId": "1796431526334",
+            "streamType": "final"
+          },
+          "text": "**Scenario B / first stream**\n\nFirst text chunk. ",
+          "textFormat": "markdown",
+          "attachmentTypes": []
+        },
+        {
+          "elapsedMs": 3609,
+          "type": "typing",
+          "replyToId": "b4c1fc52-f1ee-4acc-babd-abc4db54aca6",
+          "status": 202,
+          "plan": {
+            "type": "planInfo",
+            "planType": "continue",
+            "steps": [
+              {
+                "id": "simulated-tool",
+                "version": 2,
+                "title": "B: plan still active between streams",
+                "status": "active"
+              }
+            ]
+          }
+        },
+        {
+          "elapsedMs": 3612,
+          "type": "message",
+          "status": 201,
+          "text": "",
+          "attachmentTypes": [
+            "application/vnd.microsoft.card.adaptive"
+          ]
+        },
+        {
+          "elapsedMs": 7617,
+          "type": "typing",
+          "replyToId": "b4c1fc52-f1ee-4acc-babd-abc4db54aca6",
+          "status": 202,
+          "plan": {
+            "type": "planInfo",
+            "planType": "continue",
+            "steps": [
+              {
+                "id": "simulated-tool",
+                "version": 3,
+                "title": "B: continuing the same plan after the card",
+                "status": "active"
+              }
+            ]
+          }
+        },
+        {
+          "elapsedMs": 7619,
+          "type": "typing",
+          "replyToId": "b4c1fc52-f1ee-4acc-babd-abc4db54aca6",
+          "status": 201,
+          "stream": {
+            "type": "streaminfo",
+            "streamType": "streaming",
+            "streamSequence": 1
+          },
+          "text": "**Scenario B / second stream**\n\nResumed text on the original plan. ",
+          "textFormat": "markdown"
+        },
+        {
+          "elapsedMs": 9421,
+          "type": "typing",
+          "id": "1796431533952",
+          "replyToId": "b4c1fc52-f1ee-4acc-babd-abc4db54aca6",
+          "status": 202,
+          "stream": {
+            "type": "streaminfo",
+            "streamId": "1796431533952",
+            "streamType": "streaming",
+            "streamSequence": 2
+          },
+          "text": "**Scenario B / second stream**\n\nResumed text on the original plan. The final activity carries plan.completion(). ",
+          "textFormat": "markdown"
+        },
+        {
+          "elapsedMs": 11221,
+          "type": "typing",
+          "replyToId": "b4c1fc52-f1ee-4acc-babd-abc4db54aca6",
+          "status": 202,
+          "plan": {
+            "type": "planInfo",
+            "planType": "continue",
+            "steps": [
+              {
+                "id": "simulated-tool",
+                "version": 4,
+                "title": "B: simulated tool completed",
+                "status": "completed"
+              }
+            ]
+          }
+        },
+        {
+          "elapsedMs": 11224,
+          "type": "typing",
+          "id": "1796431533952",
+          "replyToId": "b4c1fc52-f1ee-4acc-babd-abc4db54aca6",
+          "status": 202,
+          "stream": {
+            "type": "streaminfo",
+            "streamId": "1796431533952",
+            "streamType": "streaming",
+            "streamSequence": 3
+          },
+          "text": "**Scenario B / second stream**\n\nResumed text on the original plan. The final activity carries plan.completion(). ",
+          "textFormat": "markdown"
+        },
+        {
+          "elapsedMs": 11326,
+          "type": "message",
+          "id": "1796431533952",
+          "replyToId": "b4c1fc52-f1ee-4acc-babd-abc4db54aca6",
+          "status": 202,
+          "plan": {
+            "type": "planInfo",
+            "planType": "complete"
+          },
+          "stream": {
+            "type": "streaminfo",
+            "streamId": "1796431533952",
+            "streamType": "final"
+          },
+          "text": "**Scenario B / second stream**\n\nResumed text on the original plan. The final activity carries plan.completion(). ",
+          "textFormat": "markdown",
+          "attachmentTypes": []
+        }
+      ]
+    },
+    {
+      "command": "c",
+      "transportAssertions": "passed",
+      "visiblePlanStep": false,
+      "activities": [
+        {
+          "elapsedMs": 0,
+          "type": "typing",
+          "replyToId": "cf368d5c-e295-471f-ac65-20fddfdd8a04",
+          "status": 202,
+          "plan": {
+            "type": "planInfo",
+            "planType": "start",
+            "steps": [
+              {
+                "id": "simulated-tool",
+                "version": 1,
+                "title": "C: simulated tool started",
+                "status": "active"
+              }
+            ]
+          }
+        },
+        {
+          "elapsedMs": 1,
+          "type": "typing",
+          "replyToId": "cf368d5c-e295-471f-ac65-20fddfdd8a04",
+          "status": 201,
+          "stream": {
+            "type": "streaminfo",
+            "streamType": "streaming",
+            "streamSequence": 1
+          },
+          "text": "**Scenario C / first stream**\n\nFirst text chunk. ",
+          "textFormat": "markdown"
+        },
+        {
+          "elapsedMs": 1805,
+          "type": "message",
+          "id": "1796431538579",
+          "replyToId": "cf368d5c-e295-471f-ac65-20fddfdd8a04",
+          "status": 202,
+          "stream": {
+            "type": "streaminfo",
+            "streamId": "1796431538579",
+            "streamType": "final"
+          },
+          "text": "**Scenario C / first stream**\n\nFirst text chunk. ",
+          "textFormat": "markdown",
+          "attachmentTypes": []
+        },
+        {
+          "elapsedMs": 3607,
+          "type": "typing",
+          "replyToId": "cf368d5c-e295-471f-ac65-20fddfdd8a04",
+          "status": 202,
+          "plan": {
+            "type": "planInfo",
+            "planType": "continue",
+            "steps": [
+              {
+                "id": "simulated-tool",
+                "version": 2,
+                "title": "C: plan still active between streams",
+                "status": "active"
+              }
+            ]
+          }
+        },
+        {
+          "elapsedMs": 5409,
+          "type": "typing",
+          "replyToId": "cf368d5c-e295-471f-ac65-20fddfdd8a04",
+          "status": 201,
+          "stream": {
+            "type": "streaminfo",
+            "streamType": "streaming",
+            "streamSequence": 1
+          },
+          "text": "**Scenario C / second stream**\n\nResumed text on the original plan. ",
+          "textFormat": "markdown"
+        },
+        {
+          "elapsedMs": 7212,
+          "type": "typing",
+          "id": "1796431543987",
+          "replyToId": "cf368d5c-e295-471f-ac65-20fddfdd8a04",
+          "status": 202,
+          "stream": {
+            "type": "streaminfo",
+            "streamId": "1796431543987",
+            "streamType": "streaming",
+            "streamSequence": 2
+          },
+          "text": "**Scenario C / second stream**\n\nResumed text on the original plan. The final activity carries plan.completion(). ",
+          "textFormat": "markdown"
+        },
+        {
+          "elapsedMs": 9012,
+          "type": "typing",
+          "replyToId": "cf368d5c-e295-471f-ac65-20fddfdd8a04",
+          "status": 202,
+          "plan": {
+            "type": "planInfo",
+            "planType": "continue",
+            "steps": [
+              {
+                "id": "simulated-tool",
+                "version": 3,
+                "title": "C: simulated tool completed",
+                "status": "completed"
+              }
+            ]
+          }
+        },
+        {
+          "elapsedMs": 9016,
+          "type": "typing",
+          "id": "1796431543987",
+          "replyToId": "cf368d5c-e295-471f-ac65-20fddfdd8a04",
+          "status": 202,
+          "stream": {
+            "type": "streaminfo",
+            "streamId": "1796431543987",
+            "streamType": "streaming",
+            "streamSequence": 3
+          },
+          "text": "**Scenario C / second stream**\n\nResumed text on the original plan. The final activity carries plan.completion(). ",
+          "textFormat": "markdown"
+        },
+        {
+          "elapsedMs": 9116,
+          "type": "message",
+          "id": "1796431543987",
+          "replyToId": "cf368d5c-e295-471f-ac65-20fddfdd8a04",
+          "status": 202,
+          "plan": {
+            "type": "planInfo",
+            "planType": "complete"
+          },
+          "stream": {
+            "type": "streaminfo",
+            "streamId": "1796431543987",
+            "streamType": "final"
+          },
+          "text": "**Scenario C / second stream**\n\nResumed text on the original plan. The final activity carries plan.completion(). ",
+          "textFormat": "markdown",
+          "attachmentTypes": []
+        }
+      ]
+    },
+    {
+      "command": "d",
+      "transportAssertions": "passed",
+      "visiblePlanStep": false,
+      "activities": [
+        {
+          "elapsedMs": 0,
+          "type": "typing",
+          "replyToId": "00a970a8-59b5-4c90-a4f8-59e6d0eba09b",
+          "status": 201,
+          "stream": {
+            "type": "streaminfo",
+            "streamType": "streaming",
+            "streamSequence": 1
+          },
+          "text": "**Scenario D / first stream**\n\nI will inspect the simulated project. ",
+          "textFormat": "markdown"
+        },
+        {
+          "elapsedMs": 1202,
+          "type": "typing",
+          "id": "1796431548564",
+          "replyToId": "00a970a8-59b5-4c90-a4f8-59e6d0eba09b",
+          "status": 202,
+          "stream": {
+            "type": "streaminfo",
+            "streamId": "1796431548564",
+            "streamType": "streaming",
+            "streamSequence": 2
+          },
+          "text": "**Scenario D / first stream**\n\nI will inspect the simulated project. This text segment finishes before the next segment begins. ",
+          "textFormat": "markdown"
+        },
+        {
+          "elapsedMs": 2403,
+          "type": "message",
+          "id": "1796431548564",
+          "replyToId": "00a970a8-59b5-4c90-a4f8-59e6d0eba09b",
+          "status": 202,
+          "stream": {
+            "type": "streaminfo",
+            "streamId": "1796431548564",
+            "streamType": "final"
+          },
+          "text": "**Scenario D / first stream**\n\nI will inspect the simulated project. This text segment finishes before the next segment begins. ",
+          "textFormat": "markdown",
+          "attachmentTypes": []
+        },
+        {
+          "elapsedMs": 2406,
+          "type": "typing",
+          "replyToId": "00a970a8-59b5-4c90-a4f8-59e6d0eba09b",
+          "status": 202,
+          "plan": {
+            "type": "planInfo",
+            "planType": "start",
+            "steps": [
+              {
+                "id": "run-1-tool-1",
+                "version": 1,
+                "title": "D1: Read project files",
+                "status": "active"
+              },
+              {
+                "id": "run-1-tool-2",
+                "version": 1,
+                "title": "D1: Search for the implementation",
+                "status": "proposed"
+              }
+            ]
+          }
+        },
+        {
+          "elapsedMs": 3609,
+          "type": "typing",
+          "replyToId": "00a970a8-59b5-4c90-a4f8-59e6d0eba09b",
+          "status": 202,
+          "plan": {
+            "type": "planInfo",
+            "planType": "continue",
+            "steps": [
+              {
+                "id": "run-1-tool-1",
+                "version": 2,
+                "title": "D1: Read project files",
+                "status": "completed"
+              },
+              {
+                "id": "run-1-tool-2",
+                "version": 2,
+                "title": "D1: Search for the implementation",
+                "status": "active"
+              }
+            ]
+          }
+        },
+        {
+          "elapsedMs": 4813,
+          "type": "typing",
+          "replyToId": "00a970a8-59b5-4c90-a4f8-59e6d0eba09b",
+          "status": 202,
+          "plan": {
+            "type": "planInfo",
+            "planType": "continue",
+            "steps": [
+              {
+                "id": "run-1-tool-2",
+                "version": 3,
+                "title": "D1: Search for the implementation",
+                "status": "completed"
+              }
+            ]
+          }
+        },
+        {
+          "elapsedMs": 4817,
+          "type": "message",
+          "replyToId": "00a970a8-59b5-4c90-a4f8-59e6d0eba09b",
+          "status": 201,
+          "plan": {
+            "type": "planInfo",
+            "planType": "complete"
+          },
+          "text": "D: tool run 1 completed",
+          "textFormat": "markdown"
+        },
+        {
+          "elapsedMs": 4822,
+          "type": "typing",
+          "replyToId": "00a970a8-59b5-4c90-a4f8-59e6d0eba09b",
+          "status": 201,
+          "stream": {
+            "type": "streaminfo",
+            "streamType": "streaming",
+            "streamSequence": 1
+          },
+          "text": "**Scenario D / second stream**\n\nThe simulated inspection suggests a small change. ",
+          "textFormat": "markdown"
+        },
+        {
+          "elapsedMs": 6021,
+          "type": "typing",
+          "id": "1796431553385",
+          "replyToId": "00a970a8-59b5-4c90-a4f8-59e6d0eba09b",
+          "status": 202,
+          "stream": {
+            "type": "streaminfo",
+            "streamId": "1796431553385",
+            "streamType": "streaming",
+            "streamSequence": 2
+          },
+          "text": "**Scenario D / second stream**\n\nThe simulated inspection suggests a small change. This text segment finishes before the next segment begins. ",
+          "textFormat": "markdown"
+        },
+        {
+          "elapsedMs": 7223,
+          "type": "message",
+          "id": "1796431553385",
+          "replyToId": "00a970a8-59b5-4c90-a4f8-59e6d0eba09b",
+          "status": 202,
+          "stream": {
+            "type": "streaminfo",
+            "streamId": "1796431553385",
+            "streamType": "final"
+          },
+          "text": "**Scenario D / second stream**\n\nThe simulated inspection suggests a small change. This text segment finishes before the next segment begins. ",
+          "textFormat": "markdown",
+          "attachmentTypes": []
+        },
+        {
+          "elapsedMs": 7227,
+          "type": "typing",
+          "replyToId": "00a970a8-59b5-4c90-a4f8-59e6d0eba09b",
+          "status": 202,
+          "plan": {
+            "type": "planInfo",
+            "planType": "start",
+            "steps": [
+              {
+                "id": "run-2-tool-1",
+                "version": 1,
+                "title": "D2: Edit the implementation",
+                "status": "active"
+              },
+              {
+                "id": "run-2-tool-2",
+                "version": 1,
+                "title": "D2: Run focused tests",
+                "status": "proposed"
+              },
+              {
+                "id": "run-2-tool-3",
+                "version": 1,
+                "title": "D2: Review the result",
+                "status": "proposed"
+              }
+            ]
+          }
+        },
+        {
+          "elapsedMs": 8431,
+          "type": "typing",
+          "replyToId": "00a970a8-59b5-4c90-a4f8-59e6d0eba09b",
+          "status": 202,
+          "plan": {
+            "type": "planInfo",
+            "planType": "continue",
+            "steps": [
+              {
+                "id": "run-2-tool-1",
+                "version": 2,
+                "title": "D2: Edit the implementation",
+                "status": "completed"
+              },
+              {
+                "id": "run-2-tool-2",
+                "version": 2,
+                "title": "D2: Run focused tests",
+                "status": "active"
+              }
+            ]
+          }
+        },
+        {
+          "elapsedMs": 9634,
+          "type": "typing",
+          "replyToId": "00a970a8-59b5-4c90-a4f8-59e6d0eba09b",
+          "status": 202,
+          "plan": {
+            "type": "planInfo",
+            "planType": "continue",
+            "steps": [
+              {
+                "id": "run-2-tool-2",
+                "version": 3,
+                "title": "D2: Run focused tests",
+                "status": "completed"
+              },
+              {
+                "id": "run-2-tool-3",
+                "version": 2,
+                "title": "D2: Review the result",
+                "status": "active"
+              }
+            ]
+          }
+        },
+        {
+          "elapsedMs": 10837,
+          "type": "typing",
+          "replyToId": "00a970a8-59b5-4c90-a4f8-59e6d0eba09b",
+          "status": 202,
+          "plan": {
+            "type": "planInfo",
+            "planType": "continue",
+            "steps": [
+              {
+                "id": "run-2-tool-3",
+                "version": 3,
+                "title": "D2: Review the result",
+                "status": "completed"
+              }
+            ]
+          }
+        },
+        {
+          "elapsedMs": 10839,
+          "type": "message",
+          "replyToId": "00a970a8-59b5-4c90-a4f8-59e6d0eba09b",
+          "status": 201,
+          "plan": {
+            "type": "planInfo",
+            "planType": "complete"
+          },
+          "text": "D: tool run 2 completed",
+          "textFormat": "markdown"
+        },
+        {
+          "elapsedMs": 10840,
+          "type": "typing",
+          "replyToId": "00a970a8-59b5-4c90-a4f8-59e6d0eba09b",
+          "status": 201,
+          "stream": {
+            "type": "streaminfo",
+            "streamType": "streaming",
+            "streamSequence": 1
+          },
+          "text": "**Scenario D / final answer**\n\nThe simulated change is ready; both tool runs are complete. ",
+          "textFormat": "markdown"
+        },
+        {
+          "elapsedMs": 12041,
+          "type": "typing",
+          "id": "1796431559404",
+          "replyToId": "00a970a8-59b5-4c90-a4f8-59e6d0eba09b",
+          "status": 202,
+          "stream": {
+            "type": "streaminfo",
+            "streamId": "1796431559404",
+            "streamType": "streaming",
+            "streamSequence": 2
+          },
+          "text": "**Scenario D / final answer**\n\nThe simulated change is ready; both tool runs are complete. This text segment finishes before the next segment begins. ",
+          "textFormat": "markdown"
+        },
+        {
+          "elapsedMs": 13243,
+          "type": "message",
+          "id": "1796431559404",
+          "replyToId": "00a970a8-59b5-4c90-a4f8-59e6d0eba09b",
+          "status": 202,
+          "stream": {
+            "type": "streaminfo",
+            "streamId": "1796431559404",
+            "streamType": "final"
+          },
+          "text": "**Scenario D / final answer**\n\nThe simulated change is ready; both tool runs are complete. This text segment finishes before the next segment begins. ",
+          "textFormat": "markdown",
+          "attachmentTypes": []
+        }
+      ]
+    }
+  ]
+}
