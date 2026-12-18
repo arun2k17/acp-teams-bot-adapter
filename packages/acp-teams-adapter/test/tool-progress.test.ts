@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { AcpChat, type AcpChatConfig } from "../src/chat.ts";
 import type { AcpSession, AcpUpdate } from "../src/client.ts";
-import { DEFAULT_ICONS, renderTitle } from "../src/tool-progress.ts";
+import { DEFAULT_ICONS, ToolRun, renderTitle } from "../src/tool-progress.ts";
 
 const config: AcpChatConfig = {
   allowedUsers: new Set(["u"]), allowedRoots: [], launch: { command: "x", args: [] }, allowPermissions: false,
@@ -98,4 +98,17 @@ test("icons cover every kind and titles are trimmed to 80 chars", () => {
   assert.deepEqual(Object.keys(DEFAULT_ICONS).sort(),
     ["delete", "edit", "execute", "fetch", "move", "other", "read", "search", "switch_mode", "think"]);
   assert.equal([...renderTitle("📄", "x".repeat(200))].length, 80);
+});
+
+test("a waiting step keeps the plan open, shows 🔐, and reverts on the next real update", async () => {
+  const log: string[] = [];
+  const sink = { start: async (s: any[]) => void log.push(`start:${s[0].version}:${s[0].title}`),
+    update: async (s: any[]) => void log.push(`update:${s[0].version}:${s[0].title}`),
+    complete: async (t: string) => void log.push(`complete:${t}`) };
+  const run = new ToolRun(sink);
+  await run.setWaiting("t", true, "Run rm");
+  assert.ok(run.open);
+  await run.setWaiting("t", false);
+  await run.setWaiting("t", false); // no-op
+  assert.deepEqual(log, ["start:1:🔐 Waiting for approval: Run rm", "update:2:🔧 Run rm"]);
 });

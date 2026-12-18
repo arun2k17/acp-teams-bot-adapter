@@ -19,7 +19,7 @@ export const DEFAULT_ICONS: Record<string, string> = {
 export const FAILED_ICON = "❌";
 const MAX_TITLE = 80;
 
-type Tool = { step: ToolStep; kind: string; title: string; failed: boolean };
+type Tool = { step: ToolStep; kind: string; title: string; failed: boolean; waiting?: boolean };
 
 export function renderTitle(icon: string, title: string, failed = false): string {
   const text = `${failed ? `${FAILED_ICON} ` : ""}${icon} ${title}`.replace(/\s+/g, " ").trim();
@@ -64,10 +64,28 @@ export class ToolRun {
       if (kind) tool.kind = kind;
       if (title) tool.title = title;
     }
+    if (parsed && tool.waiting) tool.waiting = false;
     if (parsed) {
       // A terminal state is sticky; late duplicates cannot reopen it.
       if (tool.step.status !== "completed") { tool.step.status = parsed.status; tool.failed = parsed.failed; }
     }
+    await this.#publish(tool);
+  }
+
+  // Marks a step as waiting for manual approval (or clears it); the plan stays open meanwhile.
+  async setWaiting(id: string, waiting: boolean, title?: string) {
+    let tool = this.#tools.get(id);
+    if (!tool) {
+      if (!waiting) return;
+      tool = { step: { id, version: 0, title: "", status: "active" }, kind: "other", title: title ?? "Tool call", failed: false };
+      this.#tools.set(id, tool);
+    } else if (!waiting && !tool.waiting) return;
+    if (tool.step.status === "completed") return;
+    tool.waiting = waiting;
+    await this.#publish(tool);
+  }
+
+  async #publish(tool: Tool) {
     this.#render(tool);
     if (!this.#started) {
       this.#started = true;
@@ -79,7 +97,9 @@ export class ToolRun {
 
   #render(tool: Tool) {
     const icon = this.#icons[tool.kind] ?? this.#icons.other ?? DEFAULT_ICONS.other;
-    tool.step.title = renderTitle(icon, tool.title, tool.failed);
+    tool.step.title = tool.waiting
+      ? renderTitle("🔐", `Waiting for approval: ${tool.title}`)
+      : renderTitle(icon, tool.title, tool.failed);
     tool.step.version += 1;
   }
 
@@ -90,6 +110,7 @@ export class ToolRun {
     for (const tool of this.#tools.values()) {
       if (tool.step.status === "completed") continue;
       tool.step.status = "completed";
+      tool.waiting = false;
       this.#render(tool);
       pending.push({ ...tool.step });
     }

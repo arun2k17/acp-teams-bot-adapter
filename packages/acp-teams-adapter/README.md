@@ -21,7 +21,9 @@ Minimal, host-agnostic bridge from Teams 1:1 chat messages to an ACP agent
   edit ✏️, delete 🗑️, move ↪️, search 🔍, execute ▶️, think 💭, fetch 🌐, switch_mode 🔀,
   other/unknown 🔧 (override via `config.icons`). Tool arguments, raw output, content and
   thought chunks are never rendered. Without `reply.plan`, behavior is the M1 text-only stream.
-- Out of scope: approval cards, concurrent mode, cancellation, reload.
+- Manual approval and Stop (M3, opt-in via `ACP_MANUAL_APPROVAL=1` / `config.manualApproval`): see
+  below. Without the opt-in, or without the host hooks, behavior is unchanged.
+- Out of scope: concurrent mode, cancellation diagnostics/recovery, reload.
 
 ## Consumer interface
 
@@ -66,8 +68,57 @@ before starting a plan and awaits `complete` before the next text. Whether Teams
 several plans per prompt is unverified (spec §10.5); if a second `start` is rejected the
 turn ends with a session error. Omit `plan` to keep text-only behavior.
 
+### Wiring manual approval and Stop (host side, M3)
+
+Enable with `ACP_MANUAL_APPROVAL=1` (or `manualApproval: true`). It overrides
+`ACP_ALLOW_PERMISSIONS`: nothing is ever auto-approved. Only the one-time `allow_once` and
+`reject_once` options the agent offers can be answered; "always" options are never selected.
+If the opt-in is on but the reply has no `approval` hook, requests are rejected. Add two optional
+hooks to the `ChatReply` you build per message (Teams SDK calls stay in the host):
+
+```ts
+const reply = { /* send, stream, plan as before */
+  approval: {
+    // card = { actionId, title, kind?, command?, paths[], choices: ("allow"|"reject")[] }
+    request: (card) => ctx.send(approvalCard(card)),      // a rejection rejects the request
+    settle: (actionId, text) => updateCard(actionId, text), // optional: "Allowed once.", "Expired.", …
+  },
+  stop: {
+    offer: (actionId) => ctx.send(stopCard(actionId)),     // called once, before any stream/plan opens
+    settle: (actionId, text) => updateCard(actionId, text), // optional: "Finished." / "Stopped."
+  },
+} satisfies ChatReply;
+```
+
+Cards are Adaptive Cards whose buttons use `Action.Submit` with `data: { acpAction: actionId,
+choice }` where `choice` is `"allow"`/`"reject"` (approval) or `"stop"` (Stop). Show `command` and
+`paths` in full. The adapter closes any open text stream before `approval.request`; the host's
+`stream` must start a fresh stream on the next `emit` after `close`. In the card-action handler:
+
+```ts
+app.on("card.action", async (ctx) => {
+  const data = ctx.activity.value?.action?.data ?? {};
+  const result = chat.handleAction({
+    actionId: data.acpAction, choice: data.choice,
+    conversationId: ctx.activity.conversation.id,
+    userId: ctx.activity.from.aadObjectId,
+    personal: ctx.activity.conversation.conversationType === "personal",
+  });
+  // result = { ok, message }; show `message`. Every refusal is the same generic text.
+});
+```
+
+`actionId`s are random, single-conversation and tied to the user, active turn and permission request.
+Forged, replayed, wrong-user/conversation or stale (turn finished) ids return `ok: false` and change
+nothing. Pending approvals are rejected after `approvalTimeoutMs` (default 5 min), or when the card
+cannot be sent; they are cancelled on Stop and settled when the turn ends or the session closes or
+dies. Stop (button or `/stop` text) sends ACP `session/cancel` for the active turn only, answers
+pending requests as cancelled, and ends the turn with "⏹ Stopped.". In plan mode the waiting
+step shows "🔐 Waiting for approval: …" and the plan stays open. Prompt text, tool arguments and
+outputs are never logged; only the title, kind, command and paths are shown on the card.
+
 Env: `ACP_ALLOWED_AAD_IDS`, `ACP_ALLOWED_ROOTS` (comma/semicolon lists),
-`ACP_COMMAND` (default `copilot --acp`), `ACP_ALLOW_PERMISSIONS=once` (opt-in).
+`ACP_COMMAND` (default `copilot --acp`), `ACP_ALLOW_PERMISSIONS=once` (opt-in), `ACP_MANUAL_APPROVAL=1` (opt-in).
 Teams/bot SDK wiring belongs in the host, not here.
 
 ## Build and test

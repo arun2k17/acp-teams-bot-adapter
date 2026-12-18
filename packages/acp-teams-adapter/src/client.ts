@@ -4,6 +4,25 @@ import { createInterface } from "node:readline";
 export type AcpUpdate = { sessionUpdate: string; [key: string]: any };
 export type AcpLaunch = { command: string; args: string[] };
 
+export type PermissionDecision = "allow" | "reject" | "cancel";
+// Sanitized view of session/request_permission. Option ids and raw tool input never leave the client;
+// only a one-time allow/reject choice that the agent itself offered can be answered.
+export type PermissionRequest = {
+  requestId: string;
+  toolCallId?: string;
+  title: string;
+  kind?: string;
+  command?: string;
+  paths: string[];
+  canAllow: boolean;
+  canReject: boolean;
+};
+export type PermissionHandler = (request: PermissionRequest) => Promise<PermissionDecision>;
+
+const MAX_FIELD = 1000;
+const clip = (value: unknown): string | undefined =>
+  typeof value === "string" && value.trim() ? [...value].slice(0, MAX_FIELD).join("") : undefined;
+
 type Pending = { resolve: (value: any) => void; reject: (error: Error) => void };
 
 // Minimal ACP client: JSON-RPC 2.0 over newline-delimited stdio with one agent process.
@@ -13,6 +32,7 @@ export class AcpSession {
   #pending = new Map<number, Pending>();
   #closed?: Error;
   #listener?: (update: AcpUpdate) => void;
+  #permission?: PermissionHandler;
   sessionId = "";
 
   readonly cwd: string;
@@ -24,6 +44,7 @@ export class AcpSession {
     this.allowPermissions = allowPermissions;
     createInterface({ input: child.stdout }).on("line", (line) => this.#onLine(line));
     child.stderr.resume();
+    child.stdin.on("error", () => {}); // a dead agent surfaces through exit, not an unhandled EPIPE
     const fail = (error: Error) => {
       this.#closed ??= error;
       for (const p of this.#pending.values()) p.reject(error);
@@ -50,8 +71,10 @@ export class AcpSession {
   get alive() { return !this.#closed; }
 
   // Runs one turn; `onUpdate` receives every session/update until the turn ends.
-  async prompt(text: string, onUpdate: (update: AcpUpdate) => void): Promise<string> {
+  // With `onPermission`, permission requests go to it (one-time choices only) instead of the static policy.
+  async prompt(text: string, onUpdate: (update: AcpUpdate) => void, onPermission?: PermissionHandler): Promise<string> {
     this.#listener = onUpdate;
+    this.#permission = onPermission;
     try {
       const result = await this.#request("session/prompt", {
         sessionId: this.sessionId, prompt: [{ type: "text", text }],
@@ -59,6 +82,7 @@ export class AcpSession {
       return result.stopReason;
     } finally {
       this.#listener = undefined;
+      this.#permission = undefined;
     }
   }
 
@@ -70,6 +94,7 @@ export class AcpSession {
   }
 
   #write(message: object) {
+    if (this.#closed) return;
     this.#child.stdin.write(`${JSON.stringify({ jsonrpc: "2.0", ...message })}\n`);
   }
 
@@ -100,7 +125,9 @@ export class AcpSession {
 
   // The bot offers no client capabilities; permission requests are rejected unless opted in.
   #answer(request: any) {
-    if (request.method === "session/request_permission") {
+    if (request.method === "session/request_permission" && this.#permission) {
+      void this.#askPermission(request);
+    } else if (request.method === "session/request_permission") {
       const options: { optionId: string; kind: string }[] = request.params?.options ?? [];
       const pick = options.find((o) => o.kind === (this.allowPermissions ? "allow_once" : "reject_once"));
       this.#write({ id: request.id, result: {
@@ -109,5 +136,32 @@ export class AcpSession {
     } else {
       this.#write({ id: request.id, error: { code: -32601, message: "Method not supported" } });
     }
+  }
+
+  async #askPermission(request: any) {
+    const params = request.params ?? {};
+    const options: { optionId: string; kind: string }[] = Array.isArray(params.options) ? params.options : [];
+    const allow = options.find((o) => o.kind === "allow_once");
+    const reject = options.find((o) => o.kind === "reject_once");
+    const tool = params.toolCall ?? {};
+    const input = tool.rawInput ?? {};
+    const command = Array.isArray(input.command) ? clip(input.command.join(" ")) : clip(input.command);
+    const paths = [
+      ...(Array.isArray(tool.locations) ? tool.locations.map((l: any) => clip(l?.path)) : []),
+      clip(input.path), clip(input.file_path),
+    ].filter((p, i, all): p is string => !!p && all.indexOf(p) === i);
+    let decision: PermissionDecision = "cancel";
+    if (params.sessionId === this.sessionId) {
+      try {
+        decision = await this.#permission!({
+          requestId: String(request.id), toolCallId: clip(tool.toolCallId), title: clip(tool.title) ?? "Tool call",
+          kind: clip(tool.kind), command, paths, canAllow: !!allow, canReject: !!reject,
+        });
+      } catch { decision = "reject"; }
+    }
+    const pick = decision === "allow" ? allow : decision === "reject" ? reject : undefined;
+    this.#write({ id: request.id, result: {
+      outcome: pick ? { outcome: "selected", optionId: pick.optionId } : { outcome: "cancelled" },
+    } });
   }
 }

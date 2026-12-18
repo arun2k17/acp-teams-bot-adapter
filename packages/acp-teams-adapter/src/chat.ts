@@ -1,7 +1,8 @@
+import { randomBytes } from "node:crypto";
 import { realpathSync, statSync } from "node:fs";
 import { homedir } from "node:os";
 import path from "node:path";
-import { AcpSession, type AcpLaunch } from "./client.ts";
+import { AcpSession, type AcpLaunch, type PermissionDecision, type PermissionRequest } from "./client.ts";
 import { ToolRun, type ToolPlanSink } from "./tool-progress.ts";
 
 export type AcpChatConfig = {
@@ -10,7 +11,53 @@ export type AcpChatConfig = {
   launch: AcpLaunch;
   allowPermissions: boolean;
   icons?: Record<string, string>; // optional kind -> icon overrides
+  // Opt-in M3: permission requests wait for a one-time allow/reject from the user, and the active turn
+  // can be stopped. Never auto-approves; without a host `approval` hook requests are rejected.
+  manualApproval?: boolean;
+  approvalTimeoutMs?: number; // pending approvals are rejected after this long (default 5 minutes)
 };
+
+export type ApprovalCard = {
+  actionId: string; // opaque; echo it back in `handleAction`
+  title: string;
+  kind?: string;
+  command?: string;
+  paths: string[];
+  choices: ("allow" | "reject")[]; // only one-time options the agent offered
+};
+
+export type ApprovalSink = {
+  // Show the card (after the adapter closed any open stream). A rejection rejects the request.
+  request: (card: ApprovalCard) => Promise<unknown>;
+  // Optional: disable/update the card with the final state (e.g. "Allowed once", "Expired").
+  settle?: (actionId: string, text: string) => Promise<unknown>;
+};
+
+export type StopSink = {
+  // Called once at turn start, before any stream/plan opens; show a Stop button bound to `actionId`.
+  offer: (actionId: string) => Promise<unknown>;
+  settle?: (actionId: string, text: string) => Promise<unknown>;
+};
+
+export type ChatAction = {
+  actionId?: string;
+  choice?: string; // "allow" | "reject" for approvals, "stop" for Stop
+  conversationId: string;
+  userId?: string;
+  personal: boolean;
+};
+export type ActionResult = { ok: boolean; message: string };
+
+type Turn = { id: string; conversationId: string; userId: string; session: AcpSession; stopping: boolean; actions: Set<string> };
+type Action = {
+  kind: "approval" | "stop"; turn: Turn; settle?: (id: string, text: string) => Promise<unknown>;
+  canAllow?: boolean; canReject?: boolean; resolve?: (d: PermissionDecision) => void;
+  timer?: ReturnType<typeof setTimeout>; clear?: () => void;
+};
+
+const STALE: ActionResult = { ok: false, message: "This action is no longer valid." };
+const DEFAULT_APPROVAL_TIMEOUT_MS = 300_000;
+const opaqueId = () => randomBytes(16).toString("base64url");
 
 export type ChatMessage = {
   text?: string;
@@ -25,6 +72,9 @@ export type ChatReply = {
   // Optional. When present, tool calls render as ordered plan segments between text segments;
   // when absent, behavior is the M1 text-only stream.
   plan?: ToolPlanSink;
+  // Optional M3 hooks, used only when `config.manualApproval` is set.
+  approval?: ApprovalSink;
+  stop?: StopSink;
 };
 
 export type SessionFactory = (launch: AcpLaunch, cwd: string, allowPermissions: boolean) => Promise<AcpSession>;
@@ -38,7 +88,8 @@ export function acpConfigFromEnv(env = process.env): AcpChatConfig | undefined {
   if (!allowedUsers.size || !roots.length) return undefined;
   const allowedRoots = roots.map((r) => realpathSync(expandHome(r)));
   const [command = "copilot", ...args] = (env.ACP_COMMAND ?? "copilot --acp").split(/\s+/);
-  return { allowedUsers, allowedRoots, launch: { command, args }, allowPermissions: env.ACP_ALLOW_PERMISSIONS === "once" };
+  return { allowedUsers, allowedRoots, launch: { command, args }, allowPermissions: env.ACP_ALLOW_PERMISSIONS === "once",
+    manualApproval: env.ACP_MANUAL_APPROVAL === "1" };
 }
 
 const expandHome = (p: string) => (p === "~" || p.startsWith("~/") ? path.join(homedir(), p.slice(1)) : p);
@@ -62,6 +113,8 @@ export function resolveAllowedDir(input: string, roots: string[]): string {
 export class AcpChat {
   #sessions = new Map<string, AcpSession>();
   #busy = new Set<string>();
+  #turns = new Map<string, Turn>();
+  #actions = new Map<string, Action>();
 
   config: AcpChatConfig;
   start: SessionFactory;
@@ -78,6 +131,12 @@ export class AcpChat {
         !this.config.allowedUsers.has(message.userId.toLowerCase())) return false;
 
     const id = message.conversationId;
+    if (this.config.manualApproval && /^\/stop$/i.test(text)) {
+      const turn = this.#turns.get(message.conversationId);
+      if (turn && turn.userId === message.userId.toLowerCase()) this.#stop(turn);
+      await reply.send(turn ? "Stopping the current turn…" : "Nothing to stop.");
+      return true;
+    }
     const newMatch = /^\/new(?:\s+(.+))?$/i.exec(text);
     if (text.startsWith("/") && !newMatch) return false;
     if (this.#busy.has(id)) {
@@ -87,14 +146,55 @@ export class AcpChat {
     this.#busy.add(id);
     try {
       if (newMatch) await this.#new(id, newMatch[1]?.trim(), reply);
-      else await this.#prompt(id, text, reply);
+      else await this.#prompt(id, message.userId!.toLowerCase(), text, reply);
     } finally {
       this.#busy.delete(id);
     }
     return true;
   }
 
+  // Authorized invoke for approval/Stop buttons. Every failure is indistinguishable to the caller.
+  handleAction(action: ChatAction): ActionResult {
+    const entry = action.actionId ? this.#actions.get(action.actionId) : undefined;
+    const user = action.userId?.toLowerCase();
+    if (!entry || !action.actionId || !action.personal || !user || !this.config.allowedUsers.has(user)) return STALE;
+    const { turn } = entry;
+    if (turn.conversationId !== action.conversationId || turn.userId !== user ||
+        this.#turns.get(turn.conversationId) !== turn || !turn.session.alive) return STALE;
+    if (entry.kind === "stop") {
+      if (action.choice !== "stop") return STALE;
+      return this.#stop(turn) ? { ok: true, message: "Stopping the current turn…" } : { ok: true, message: "Already stopping." };
+    }
+    const allowed = action.choice === "allow" ? entry.canAllow : action.choice === "reject" ? entry.canReject : false;
+    if (!allowed) return STALE;
+    this.#end(action.actionId, action.choice === "allow" ? "allow" : "reject",
+      action.choice === "allow" ? "Allowed once." : "Rejected.");
+    return { ok: true, message: action.choice === "allow" ? "Allowed once." : "Rejected." };
+  }
+
+  // Removes an action; approvals are answered to the agent with `decision` and their card settled.
+  #end(id: string, decision?: PermissionDecision, text = "Expired.") {
+    const entry = this.#actions.get(id);
+    if (!entry) return;
+    this.#actions.delete(id);
+    entry.turn.actions.delete(id);
+    clearTimeout(entry.timer);
+    entry.resolve?.(decision ?? "cancel");
+    entry.clear?.();
+    void Promise.resolve().then(() => entry.settle?.(id, text)).catch(() => {});
+  }
+
+  // Returns false when the turn was already stopping.
+  #stop(turn: Turn): boolean {
+    if (turn.stopping) return false;
+    turn.stopping = true;
+    turn.session.cancel();
+    for (const id of [...turn.actions]) if (this.#actions.get(id)?.kind === "approval") this.#end(id, "cancel", "Cancelled.");
+    return true;
+  }
+
   closeAll() {
+    for (const id of [...this.#actions.keys()]) this.#end(id, "cancel", "Session closed.");
     for (const session of this.#sessions.values()) session.close();
     this.#sessions.clear();
   }
@@ -111,14 +211,14 @@ export class AcpChat {
       cwd = resolveAllowedDir(dir ?? roots[0], roots);
       this.#sessions.get(id)?.close();
       this.#sessions.delete(id);
-      this.#sessions.set(id, await this.start(this.config.launch, cwd, this.config.allowPermissions));
+      this.#sessions.set(id, await this.start(this.config.launch, cwd, this.config.allowPermissions && !this.config.manualApproval));
     } catch (error) {
       return void await reply.send(`Could not start a session: ${(error as Error).message}`);
     }
     await reply.send(`Started a Copilot session in ${cwd}. Send a prompt.`);
   }
 
-  async #prompt(id: string, text: string, reply: ChatReply) {
+  async #prompt(id: string, userId: string, text: string, reply: ChatReply) {
     const session = this.#sessions.get(id);
     if (!session?.alive) {
       this.#sessions.delete(id);
@@ -127,6 +227,10 @@ export class AcpChat {
     let streamed = false;
     let textOpen = false;
     let usedPlan = false;
+    let carded = false;
+    const manual = !!this.config.manualApproval;
+    const turn: Turn = { id: opaqueId(), conversationId: id, userId, session, stopping: false, actions: new Set() };
+    if (manual) this.#turns.set(id, turn);
     const run = reply.plan && new ToolRun(reply.plan, this.config.icons);
     // Updates are applied in arrival order; a plan is never touched while a text stream is open.
     let queue: Promise<void> = Promise.resolve();
@@ -138,12 +242,60 @@ export class AcpChat {
       textOpen = false;
       await reply.stream.close();
     };
+    const register = (action: Omit<Action, "turn">) => {
+      const actionId = opaqueId();
+      this.#actions.set(actionId, { ...action, turn });
+      turn.actions.add(actionId);
+      return actionId;
+    };
+    const onPermission = (request: PermissionRequest) => new Promise<PermissionDecision>((resolve) => {
+      const sink = reply.approval;
+      const choices: ("allow" | "reject")[] = [];
+      if (request.canAllow) choices.push("allow");
+      if (request.canReject) choices.push("reject");
+      if (!sink || !choices.length || turn.stopping) return resolve(turn.stopping || !choices.length ? "cancel" : "reject");
+      const task = async () => {
+        let actionId: string | undefined;
+        try {
+          await closeText();
+          carded = true;
+          const toolId = request.toolCallId;
+          if (run && toolId) {
+            usedPlan = true;
+            await run.setWaiting(toolId, true, request.title);
+          }
+          if (turn.stopping) return resolve("cancel");
+          const timeout = this.config.approvalTimeoutMs ?? DEFAULT_APPROVAL_TIMEOUT_MS;
+          actionId = register({
+            kind: "approval", canAllow: request.canAllow, canReject: request.canReject, settle: sink.settle, resolve,
+            timer: setTimeout(() => this.#end(actionId!, request.canReject ? "reject" : "cancel", "Expired."), timeout),
+            clear: () => { if (run && toolId) enqueue(() => run.setWaiting(toolId, false).catch(() => {})); },
+          });
+          this.#actions.get(actionId)!.timer?.unref?.();
+          await sink.request({ actionId, title: request.title, kind: request.kind, command: request.command,
+            paths: request.paths, choices });
+        } catch {
+          // Send failure: drop the pending action and reject rather than leave the agent waiting.
+          if (actionId) this.#end(actionId, "reject", "Could not be shown.");
+          else resolve("reject");
+          await Promise.resolve(reply.send("Could not show the approval card; the request was rejected.")).catch(() => {});
+        }
+      };
+      queue = queue.then(task, () => { resolve("reject"); });
+    });
     try {
+      if (manual && reply.stop) {
+        const stopId = register({ kind: "stop", settle: reply.stop.settle });
+        try { await reply.stop.offer(stopId); } catch { this.#end(stopId); }
+      }
       const stop = await session.prompt(text, (update) => {
         if (update.sessionUpdate === "agent_message_chunk" && update.content?.type === "text") {
           const chunk: string = update.content.text;
           streamed = true;
-          if (!run) return void reply.stream.emit(chunk);
+          if (!run) {
+            textOpen = true;
+            return void reply.stream.emit(chunk);
+          }
           enqueue(async () => {
             await run.finish();
             textOpen = true;
@@ -160,10 +312,13 @@ export class AcpChat {
             reply.stream.update(`Working: ${update.title}`);
           }
         }
-      });
+      }, manual ? onPermission : undefined);
       await queue;
       await run?.finish();
-      if (!streamed) {
+      if (turn.stopping && stop === "cancelled") {
+        textOpen = true;
+        reply.stream.emit(`${streamed ? "\n\n" : ""}⏹ Stopped.`);
+      } else if (!streamed) {
         textOpen = true;
         reply.stream.emit(`(no text reply; stop reason: ${stop})`);
       }
@@ -173,6 +328,13 @@ export class AcpChat {
       textOpen = true;
       reply.stream.emit(`${streamed ? "\n\n" : ""}Copilot session error: ${(error as Error).message}`);
     }
-    if (textOpen || !usedPlan) await reply.stream.close();
+    try {
+      if (textOpen || (!usedPlan && !carded)) await reply.stream.close();
+    } finally {
+      if (manual) {
+        for (const actionId of [...turn.actions]) this.#end(actionId, "cancel", turn.stopping ? "Stopped." : "Finished.");
+        if (this.#turns.get(id) === turn) this.#turns.delete(id);
+      }
+    }
   }
 }
