@@ -2,12 +2,14 @@ import { realpathSync, statSync } from "node:fs";
 import { homedir } from "node:os";
 import path from "node:path";
 import { AcpSession, type AcpLaunch } from "./client.ts";
+import { ToolRun, type ToolPlanSink } from "./tool-progress.ts";
 
 export type AcpChatConfig = {
   allowedUsers: Set<string>;
   allowedRoots: string[];
   launch: AcpLaunch;
   allowPermissions: boolean;
+  icons?: Record<string, string>; // optional kind -> icon overrides
 };
 
 export type ChatMessage = {
@@ -20,6 +22,9 @@ export type ChatMessage = {
 export type ChatReply = {
   send: (text: string) => Promise<unknown>;
   stream: { emit: (text: string) => void; update: (text: string) => void; close: () => unknown };
+  // Optional. When present, tool calls render as ordered plan segments between text segments;
+  // when absent, behavior is the M1 text-only stream.
+  plan?: ToolPlanSink;
 };
 
 export type SessionFactory = (launch: AcpLaunch, cwd: string, allowPermissions: boolean) => Promise<AcpSession>;
@@ -120,19 +125,54 @@ export class AcpChat {
       return void await reply.send("No active session. Start one with /new <directory>.");
     }
     let streamed = false;
+    let textOpen = false;
+    let usedPlan = false;
+    const run = reply.plan && new ToolRun(reply.plan, this.config.icons);
+    // Updates are applied in arrival order; a plan is never touched while a text stream is open.
+    let queue: Promise<void> = Promise.resolve();
+    const enqueue = (task: () => Promise<unknown> | unknown) => {
+      queue = queue.then(async () => { await task(); });
+    };
+    const closeText = async () => {
+      if (!textOpen) return;
+      textOpen = false;
+      await reply.stream.close();
+    };
     try {
       const stop = await session.prompt(text, (update) => {
         if (update.sessionUpdate === "agent_message_chunk" && update.content?.type === "text") {
+          const chunk: string = update.content.text;
           streamed = true;
-          reply.stream.emit(update.content.text);
-        } else if (update.sessionUpdate === "tool_call" && !streamed && update.title) {
-          reply.stream.update(`Working: ${update.title}`);
+          if (!run) return void reply.stream.emit(chunk);
+          enqueue(async () => {
+            await run.finish();
+            textOpen = true;
+            reply.stream.emit(chunk);
+          });
+        } else if (update.sessionUpdate === "tool_call" || update.sessionUpdate === "tool_call_update") {
+          if (run) {
+            enqueue(async () => {
+              if (!run.open) await closeText();
+              usedPlan = true;
+              await run.apply(update);
+            });
+          } else if (update.sessionUpdate === "tool_call" && !streamed && update.title) {
+            reply.stream.update(`Working: ${update.title}`);
+          }
         }
       });
-      if (!streamed) reply.stream.emit(`(no text reply; stop reason: ${stop})`);
+      await queue;
+      await run?.finish();
+      if (!streamed) {
+        textOpen = true;
+        reply.stream.emit(`(no text reply; stop reason: ${stop})`);
+      }
     } catch (error) {
+      await queue.catch(() => {});
+      await run?.fail().catch(() => {});
+      textOpen = true;
       reply.stream.emit(`${streamed ? "\n\n" : ""}Copilot session error: ${(error as Error).message}`);
     }
-    await reply.stream.close();
+    if (textOpen || !usedPlan) await reply.stream.close();
   }
 }
