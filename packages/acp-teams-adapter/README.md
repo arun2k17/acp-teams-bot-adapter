@@ -23,7 +23,9 @@ Minimal, host-agnostic bridge from Teams 1:1 chat messages to an ACP agent
   thought chunks are never rendered. Without `reply.plan`, behavior is the M1 text-only stream.
 - Manual approval and Stop (M3, opt-in via `ACP_MANUAL_APPROVAL=1` / `config.manualApproval`): see
   below. Without the opt-in, or without the host hooks, behavior is unchanged.
-- Out of scope: concurrent mode, cancellation diagnostics/recovery, reload.
+- Restart resume and long replies (M4): see below. Hosts that inject no store keep the earlier
+  behavior (no session survives a restart).
+- Out of scope: concurrent mode, cancellation diagnostics/recovery.
 
 ## Consumer interface
 
@@ -116,6 +118,39 @@ dies. Stop (button or `/stop` text) sends ACP `session/cancel` for the active tu
 pending requests as cancelled, and ends the turn with "⏹ Stopped.". In plan mode the waiting
 step shows "🔐 Waiting for approval: …" and the plan stays open. Prompt text, tool arguments and
 outputs are never logged; only the title, kind, command and paths are shown on the card.
+
+### Session persistence and resume (M4, optional)
+
+Inject a store: `new AcpChat(config, undefined, { store: new JsonFileSessionStore(".data/sessions.json") })`.
+`SessionStore` is `{ get(conversationId), set(entry) }` (sync or async), so hosts can use their own storage.
+Entries are metadata only: `conversationId`, lower-cased `userId`, ACP `sessionId`, `cwd`, `updatedAt`.
+Prompts, replies, tool payloads, approvals and agent error text are never stored or shown. The JSON
+file store writes atomically with mode 0600, treats corrupt files as empty and rejects malformed entries.
+
+- `/new` saves the entry. If saving fails the session still works and the reply says it will not survive a restart.
+- After a restart nothing resumes eagerly. The next prompt in a conversation with no live session loads
+  the stored one, only if the stored user and conversation equal the authenticated ones and the stored
+  `cwd` still resolves (realpath) inside the allowed roots. The agent must advertise
+  `agentCapabilities.loadSession`; otherwise, or if `session/load` fails, the prompt is **not** sent and the
+  user is told to send `/new`. The adapter never silently starts a replacement session.
+- History replayed by `session/load` is dropped, never sent to Teams.
+- Errors shown to users are fixed generic texts.
+
+### Long replies (M4)
+
+Agent text is emitted in order and exactly (never trimmed or altered). The text stream is closed and
+a new one opened before it reaches `streamRolloverMs` (default 540,000, i.e. 9 minutes; the clock is
+checked as chunks arrive) or `maxStreamBytes` of UTF-8 (default 20,000, clamped to >= 1,024), splitting
+only at code point boundaries. A rollover is just `stream.close()` followed by `stream.emit()`, so it
+keeps one open surface and composes with plans, approval cards and Stop. The host's `stream` must open a
+fresh stream on the next `emit` after `close` (as for M3).
+
+### Verify with the real CLI and Teams (not covered by unit tests)
+
+- Real `copilot --acp` advertises `loadSession`, resumes with the same `cwd`, and does not replay into the reply.
+- Teams actually closes streams at ~10 minutes, and the default byte limit has headroom under the real
+  message/stream text limit (lower `maxStreamBytes` if not). Rollover mid-turn renders cleanly, including
+  around plans, approval cards and Stop, and after a bot restart.
 
 Env: `ACP_ALLOWED_AAD_IDS`, `ACP_ALLOWED_ROOTS` (comma/semicolon lists),
 `ACP_COMMAND` (default `copilot --acp`), `ACP_ALLOW_PERMISSIONS=once` (opt-in), `ACP_MANUAL_APPROVAL=1` (opt-in).

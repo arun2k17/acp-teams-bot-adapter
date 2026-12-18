@@ -68,6 +68,24 @@ export class AcpSession {
     }
   }
 
+  // Resumes a persisted session. Only runs when the agent advertises `loadSession`; history replay
+  // notifications are dropped because no listener is attached outside a prompt. Errors are generic:
+  // agent error text is never propagated.
+  static async load(launch: AcpLaunch, cwd: string, sessionId: string, allowPermissions = false) {
+    const child = spawn(launch.command, launch.args, { cwd, stdio: "pipe" });
+    const session = new AcpSession(child, cwd, allowPermissions);
+    try {
+      const init = await session.#request("initialize", { protocolVersion: 1, clientCapabilities: {} });
+      if (init?.agentCapabilities?.loadSession !== true) throw new Error("Agent does not support session/load");
+      session.sessionId = sessionId;
+      await session.#request("session/load", { sessionId, cwd, mcpServers: [] });
+      return session;
+    } catch {
+      session.close();
+      throw new Error("Session could not be loaded");
+    }
+  }
+
   get alive() { return !this.#closed; }
 
   // Runs one turn; `onUpdate` receives every session/update until the turn ends.

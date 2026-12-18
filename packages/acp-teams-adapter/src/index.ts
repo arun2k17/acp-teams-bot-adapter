@@ -16,8 +16,10 @@ export {
   type ApprovalSink,
   type ChatAction,
   type ChatMessage,
+  type AcpChatOptions,
   type ChatReply,
   type SessionFactory,
+  type SessionLoader,
   type StopSink,
 } from "./chat.ts";
 export {
@@ -28,3 +30,9 @@ export {
   type ToolStep,
   type ToolStepStatus,
 } from "./tool-progress.ts";
+export {
+  JsonFileSessionStore,
+  parsePersistedSession,
+  type PersistedSession,
+  type SessionStore,
+} from "./session-store.ts";
